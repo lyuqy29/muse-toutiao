@@ -1,67 +1,68 @@
-# 推送到 GitHub（在**普通 PowerShell** 里跑，不要用带沙箱的终端）
+# 推送到 GitHub（已实测可用）
 
-> 为什么不在我这边推：git 走 SSH 需要 msys 的 `sh.exe`，沙箱禁止它创建信号管道
-> （`couldn't create signal pipe, Win32 error 5`）；直连 OpenSSH 也会挂起。
-> 这一步在你的普通终端里是通的。
+> 仓库：https://github.com/lyuqy29/muse-toutiao
+> 结论先行：**在沙箱终端里也能推**，关键是 `GIT_SSH` 指向 `.ssh\ssh-github.cmd` 这个 cmd 包装器；
+> 不能用 `GIT_SSH_COMMAND`——那会让 git 走 msys 的 `sh.exe`，而 sh 创建信号管道会被沙箱拒
+> （`couldn't create signal pipe, Win32 error 5`）。
 
-## 前提：先在 GitHub 上建好仓库
-
-打开 https://github.com/new
-
-- Repository name：`muse-toutiao`
-- 可见性：**Private**（内容策略属于商业资产，建议私有）
-- **不要**勾 "Add a README"、"Add .gitignore"、"Choose a license"（会跟本地冲突）
-
-## 然后跑这一段
+## 日常推送（三条）
 
 ```powershell
 $git = 'D:\deepseek_harness\tools\mingit\cmd\git.exe'
 cd D:\deepseek_harness\muse-toutiao
+$env:GIT_SSH = 'D:\deepseek_harness\.ssh\ssh-github.cmd'; $env:GIT_SSH_VARIANT = 'ssh'
 
-# 让 git 用工作区那把密钥，别去读 ~/.ssh
-$env:GIT_SSH_COMMAND = 'C:/WINDOWS/System32/OpenSSH/ssh.exe -o BatchMode=yes -o IdentitiesOnly=yes -o UserKnownHostsFile=D:/deepseek_harness/.ssh/known_hosts -i D:/deepseek_harness/.ssh/github_ed25519'
-
-& $git remote remove origin 2>$null
-& $git remote add origin git@github.com:lyuqy29/muse-toutiao.git
-& $git push -u origin main
+& $git add -A
+& $git commit -m "改了什么"
+& $git push
 ```
 
-成功会看到：
+## 为什么是这个写法
 
-```
-Enumerating objects: 40, done.
-...
-To github.com:lyuqy29/muse-toutiao.git
- * [new branch]      main -> main
-branch 'main' set up to track 'origin/main'.
-```
+| 写法 | 结果 |
+|---|---|
+| `GIT_SSH = ...\ssh-github.cmd` | ✅ 通。git 直接 CreateProcess 这个 cmd，cmd 再调 OpenSSH |
+| `GIT_SSH_COMMAND = "ssh.exe -i ..."` | ❌ 挂起/失败。git 会用 sh 解析这条命令，sh 的管道被沙箱拒绝 |
+| HTTPS + PAT | ❌ `github.com:443` 在本机不通（`api.github.com` 通，22 端口通） |
+| `HOME` 重定向 + 原生 ssh | ⚠️ Windows OpenSSH 读 `USERPROFILE` 不读 `HOME`，容易踩 host key 校验失败 |
 
-## 验证
+## 密钥与身份
+
+- 密钥：`D:\deepseek_harness\.ssh\github_ed25519`（公钥在 `github_ed25519_pub.txt`，已加到 GitHub）
+- 提交身份：`lyuqy29 <lyuqy29@users.noreply.github.com>`（用 noreply 邮箱，不泄露真实邮箱）
+- 认证自检：
 
 ```powershell
-& $git ls-remote --heads origin
-& $git log --oneline -1
+& 'C:\WINDOWS\System32\OpenSSH\ssh.exe' -o BatchMode=yes -o IdentitiesOnly=yes `
+  -o UserKnownHostsFile=D:/deepseek_harness/.ssh/known_hosts `
+  -i D:/deepseek_harness/.ssh/github_ed25519 -T git@github.com
+# 期望：Hi lyuqy29! You've successfully authenticated...
 ```
 
-或直接打开 https://github.com/lyuqy29/muse-toutiao
+## 首次推送的记录（已完成）
+
+```
+e448f0e  refs/heads/main
+* [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
 
 ## 常见报错
 
 | 报错 | 原因 | 处理 |
 |---|---|---|
-| `Repository not found` | 仓库没建，或建的不是这个名字 | 回第 1 步确认名字完全一致 |
-| `Permission denied (publickey)` | 密钥没配对 | 确认 `GIT_SSH_COMMAND` 那行完整；或把 `D:\deepseek_harness\.ssh\github_ed25519_pub.txt` 的公钥加到 GitHub → Settings → SSH keys |
-| `couldn't create signal pipe` | 你在沙箱终端里 | 换普通 PowerShell（开始菜单搜） |
-| `src refspec main does not match` | 分支名不是 main | `& $git branch -M main` 后重推 |
-| `Updates were rejected` | 远端已有内容（可能建仓库时勾了 README） | `& $git pull --rebase origin main` 再推 |
+| `couldn't create signal pipe` | 用了 `GIT_SSH_COMMAND` | 改成 `GIT_SSH` 指向 `ssh-github.cmd` |
+| `Repository not found` | 仓库名不对，或密钥没权限 | 确认 `lyuqy29/muse-toutiao` 存在；`ssh -T` 看身份 |
+| `Permission denied (publickey)` | 密钥没配对 | 把 `github_ed25519_pub.txt` 的内容加到 GitHub → Settings → SSH keys |
+| `Host key verification failed` | known_hosts 不匹配 | 用上面那条 `ssh -T` 命令（带 `UserKnownHostsFile`）先跑一次 |
+| `src refspec main does not match` | 分支名不是 main | `& $git branch -M main` |
+| `Updates were rejected` | 远端已有内容 | `& $git pull --rebase origin main` 后重推 |
 
-## 备注：提交身份
+## 提交前自查
 
-本地已设为：
+```powershell
+& $git ls-files | Select-String -Pattern 'chrome-profile|jobs.db|\.mp4|\.key'
 ```
-user.name  = lyuqy29
-user.email = lyuqy29@users.noreply.github.com
-```
 
-用 GitHub 的 noreply 邮箱，避免把真实邮箱写进提交历史。
-想改：`& $git config user.email "你的邮箱"`
+应该没有任何输出。`.gitignore` 已排除登录态、台账、成片与大文件；
+`.gitattributes` 强制 `*.sh` 用 LF（否则 macOS 上跑脚本会报 `\r: command not found`）。
