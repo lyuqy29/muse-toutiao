@@ -1,0 +1,79 @@
+{
+  "id": "20261214_019a",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "免费领鸡蛋的讲座，为什么总挑早上八点",
+  "hook": "免费领鸡蛋，还送盆送毛巾。这事儿为啥总在早上八点？",
+  "opinion": "凡是先送东西再让您坐下的，八成不是好心",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "免费领鸡蛋，还送盆送毛巾。这事儿为啥总在早上八点？",
+      "body": "身边这样的事不少，不止您一个人遇上",
+      "voice": "免费领鸡蛋，还送盆送毛巾。这事儿为啥总在早上八点？身边这样的事不少。",
+      "visual": {
+        "source": "card",
+        "prompt": null,
+        "path": null
+      }
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "先把你留下来",
+      "body": "送东西是让你不好意思走",
+      "voice": "第一步，先把你留住。东西一送，您坐下了，后头的话就不好意思不听。",
+      "visual": {
+        "source": "muse_clip",
+        "prompt": "先把你留下来，晚年生活纪实空镜，自然光，室内暖调，无文字无真人正脸",
+        "path": null
+      }
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "再让你登记电话",
+      "body": "电话一留，后面就是上门和推销",
+      "voice": "第二步，让您登记电话。电话一留，后头就是没完没了的上门和推销。",
+      "visual": {
+        "source": "muse_clip",
+        "prompt": "再让你登记电话，晚年生活纪实空镜，自然光，室内暖调，无文字无真人正脸",
+        "path": null
+      }
+    },
+    {
+      "id": "s4",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "转给爸妈看一眼",
+      "body": "他们可能正被这样请去听课",
+      "voice": "把这条转到家里人那个群里。爸妈可能正在被这样请去听课。",
+      "visual": {
+        "source": "card",
+        "prompt": null,
+        "path": null
+      }
+    }
+  ],
+  "tags": [
+    "#反诈",
+    "#老年生活",
+    "#转给爸妈"
+  ],
+  "source": {
+    "title": "免费领鸡蛋的讲座，为什么总挑早上八点",
+    "summary": "多地社区出现以免费礼品吸引老年人参加讲座的情况，讲座后往往转向推销保健品或所谓投资项目；警方提示此类活动存在诈骗风险，建议子女关注老人动向。"
+  },
+  "rewrite_mode": "template",
+  "generated_at": "2026-12-14 15:56:31",
+  "gate": {
+    "passed": true,
+    "problems": []
+  }
+}

@@ -1,0 +1,7 @@
+# 成片与发布流程的依赖（换电脑时 pip install -r requirements.txt）
+Pillow>=10
+edge-tts>=7
+imageio-ffmpeg>=0.5
+
+# 可选：只有想用 scripts/publish_ui.py 的浏览器自动化时才需要
+# playwright>=1.40

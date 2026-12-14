@@ -1,0 +1,79 @@
+{
+  "id": "20261214_1e66",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "养老金资格认证，手机上就能办完",
+  "hook": "养老金资格认证，不用再往大厅跑了。",
+  "opinion": "能自己在手机上办的事，别让别人拿您的身份证去办",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "养老金资格认证，不用再往大厅跑了。",
+      "body": "身边这样的事不少，不止您一个人遇上",
+      "voice": "养老金资格认证，不用再往大厅跑了。身边这样的事不少。",
+      "visual": {
+        "source": "card",
+        "prompt": null,
+        "path": null
+      }
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "找对入口",
+      "body": "当地人社的 APP 或小程序，别在搜索里乱点",
+      "voice": "第一步，找对入口。当地人社的 APP 或者小程序，别在搜索框里乱点。",
+      "visual": {
+        "source": "muse_clip",
+        "prompt": "找对入口，晚年生活纪实空镜，自然光，室内暖调，无文字无真人正脸",
+        "path": null
+      }
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "人脸识别别戴帽子",
+      "body": "屋里亮一点，一次就能过",
+      "voice": "第二步，人脸识别的时候别戴帽子，屋里亮一点，一次就能过。",
+      "visual": {
+        "source": "muse_clip",
+        "prompt": "人脸识别别戴帽子，晚年生活纪实空镜，自然光，室内暖调，无文字无真人正脸",
+        "path": null
+      }
+    },
+    {
+      "id": "s4",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "办不下来的留言",
+      "body": "说说卡在哪一步，我帮您看",
+      "voice": "要是您那儿办不下来，在评论区说一声，说说卡在哪一步。",
+      "visual": {
+        "source": "card",
+        "prompt": null,
+        "path": null
+      }
+    }
+  ],
+  "tags": [
+    "#养老",
+    "#老年生活",
+    "#转给爸妈"
+  ],
+  "source": {
+    "title": "养老金资格认证不用跑大厅，手机上就能办",
+    "summary": "多地人社部门开通线上领取养老金资格认证渠道，可通过当地人社 APP 或小程序完成人脸识别认证，行动不便的老人可申请上门服务。"
+  },
+  "rewrite_mode": "template",
+  "generated_at": "2026-12-14 16:36:35",
+  "gate": {
+    "passed": true,
+    "problems": []
+  }
+}

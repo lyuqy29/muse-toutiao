@@ -1,0 +1,68 @@
+{
+  "id": "20261214_land01",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "landscape",
+  "audience": "senior",
+  "title": "养老金资格认证，一年一次别忘",
+  "hook": "养老金资格认证一年一次，忘了就可能停发。",
+  "opinion": "能自己在手机上办的事，别把身份证交给别人代办",
+  "ai_disclosure": true,
+  "owned_footage": ["clips/hand_phone_01.mp4"],
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "养老金资格认证，一年一次别忘",
+      "body": "没认证，钱可能停发",
+      "voice": "养老金资格认证，一年一次。您今年认证了吗？没认证，钱有可能停发。这不是吓唬人，是不少地方真发生过的。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "先找对入口",
+      "body": "认准当地人社的 APP 或小程序",
+      "voice": "第一步，先找对入口。第一次办，别在搜索框里点排第一的那个。您要认准当地人社部门的 APP，或者官方的小程序。名字对不上，一律别填。",
+      "visual": {"source": "self_shot", "prompt": "手持手机操作认证页面，手部特写，室内自然光", "path": null}
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "人脸识别，别戴帽子",
+      "body": "屋里亮一点，眼镜别反光",
+      "voice": "第二步，人脸识别。别戴帽子，别戴墨镜，屋里灯打开。戴眼镜的，注意别反光。光线太暗，机器认不出来，白折腾一趟。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s4",
+      "kind": "point",
+      "kicker": "03",
+      "title": "认证不了，多半这三种",
+      "body": "名字对不上、脸对不上、网不好",
+      "voice": "要是认不过去，多半就三种情况。名字跟系统里对不上，脸跟身份证照片差太多，或者干脆就是网不好。先换个地方连网，再试一次。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s5",
+      "kind": "quote",
+      "kicker": "04",
+      "title": "行动不便，可以申请上门",
+      "body": "问社区或打人社服务电话",
+      "voice": "腿脚不方便，出不了门的，不用硬撑。这事可以申请上门服务。打当地人社的服务电话，或者直接问社区，让他们帮您约。",
+      "visual": {"source": "self_shot", "prompt": "社区服务窗口与纸质材料特写，暖色调自然光", "path": null}
+    },
+    {
+      "id": "s6",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "转给还没认证的老伙计",
+      "body": "一句提醒，可能帮他保住这笔钱",
+      "voice": "把这条转给还没认证的老伙计，也转给爸妈。一句提醒，可能就帮他保住了这笔钱。有办不下来的，评论区说一声，我帮您看卡在哪。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    }
+  ],
+  "tags": ["#养老金", "#社保", "#老年人", "#办事指南"]
+}

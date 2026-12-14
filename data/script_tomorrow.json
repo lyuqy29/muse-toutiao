@@ -1,0 +1,58 @@
+{
+  "id": "20261215_senior02",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "手机字调到最大还是看不清？三步调回来",
+  "hook": "手机字调到最大了，还是看不清？多半不是字的问题。",
+  "opinion": "看不清不一定是眼睛的问题，先把手机会调对",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "手机字调到最大\n还是看不清？",
+      "body": "多半不是字的问题",
+      "voice": "手机字调到最大了，还是看不清？多半不是字不够大，是另外两个地方没调对。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "先把屏幕亮度调上去",
+      "body": "自动亮度经常把你调到太暗",
+      "voice": "第一步，先把屏幕亮度调上去。自动亮度这个功能，屋里一暗它就跟着暗，您得手动拉亮一点。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "开字体加粗和高对比度",
+      "body": "设置 → 显示 → 字体大小 / 高对比度",
+      "voice": "第二步，进设置，找到显示，把字体大小调大，再把高对比度打开。字会变粗，看着就清楚了。",
+      "visual": {"source": "self_shot", "prompt": "手持手机操作设置页面，手部特写，室内自然光", "path": null}
+    },
+    {
+      "id": "s4",
+      "kind": "point",
+      "kicker": "03",
+      "title": "桌面图标删掉一半",
+      "body": "图标堆太满，眼睛更累",
+      "voice": "第三步，桌面上的图标删掉一半。图标堆得太满，眼睛来回找，看着更累。常用的留四个就够。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s5",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "转给还看不清字的老人",
+      "body": "调一次，能用很久",
+      "voice": "把这条转给还看不清字的老人。调一次，能用很久。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    }
+  ],
+  "tags": ["#手机技巧", "#老年人", "#生活小窍门"]
+}

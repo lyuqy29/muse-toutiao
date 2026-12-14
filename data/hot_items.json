@@ -1,0 +1,36 @@
+{
+  "source": "mock",
+  "fetched_at": "2026-12-14 16:36:35",
+  "items": [
+    {
+      "platform": "toutiao",
+      "rank": 1,
+      "title": "免费领鸡蛋的讲座，为什么总挑早上八点",
+      "heat": 982000,
+      "summary": "多地社区出现以免费礼品吸引老年人参加讲座的情况，讲座后往往转向推销保健品或所谓投资项目；警方提示此类活动存在诈骗风险，建议子女关注老人动向。",
+      "url": "https://www.toutiao.com/",
+      "vertical": "反诈",
+      "src": "mock"
+    },
+    {
+      "platform": "toutiao",
+      "rank": 2,
+      "title": "养老金资格认证不用跑大厅，手机上就能办",
+      "heat": 761000,
+      "summary": "多地人社部门开通线上领取养老金资格认证渠道，可通过当地人社 APP 或小程序完成人脸识别认证，行动不便的老人可申请上门服务。",
+      "url": "https://www.toutiao.com/",
+      "vertical": "养老",
+      "src": "mock"
+    },
+    {
+      "platform": "weibo",
+      "rank": 3,
+      "title": "社区食堂对老年人打折，怎么办卡",
+      "heat": 640000,
+      "summary": "部分城市社区食堂面向 60 岁以上老人提供助餐优惠，凭身份证或老年卡在社区登记即可办理，行动不便可申请送餐。",
+      "url": "https://weibo.com/",
+      "vertical": "民生",
+      "src": "mock"
+    }
+  ]
+}

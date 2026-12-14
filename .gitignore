@@ -1,0 +1,29 @@
+# 凭据与登录态（绝不入库）
+.chrome-profile/
+*.pem
+*.key
+.env
+
+# 中间产物
+.tmp/
+__pycache__/
+*.pyc
+dist/
+
+# 成片与大文件（重新渲染即可，不入库）
+out/*.mp4
+out/*.jpg
+out/scenes*/
+publish_pkg/
+*.mp4
+*.mp3
+*.wav
+
+# 运行台账
+data/jobs.db
+data/jobs.db-*
+
+# 系统杂物
+.DS_Store
+Thumbs.db
+desktop.ini
