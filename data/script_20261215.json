@@ -1,0 +1,59 @@
+{
+  "id": "20261215_kuaidi",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "快递丢了要赔钱？先别急着加微信",
+  "hook": "快递丢了要赔您钱？先别急着加微信。",
+  "opinion": "凡是要验证码的退款，都是要你的钱",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "快递丢了要赔钱？\n先别急着加微信",
+      "body": "这类电话，十有八九是套",
+      "voice": "快递丢了要赔您钱？先别急着加微信。这类电话，十有八九是套。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "真客服不会让你加微信",
+      "body": "退款只走平台里的售后",
+      "voice": "第一步，真客服不会让您加微信，也不会拉您进群。退款只会走买东西那个平台里的售后，别的地方都不算。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "问你卡里有多少钱",
+      "body": "一问余额，就是在挑骗多少",
+      "voice": "第二步，它要问您卡里有多少钱、额度还剩多少。正经退款不需要知道这些。一问这个，就是在挑骗您多少合适。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s4",
+      "kind": "point",
+      "kicker": "03",
+      "title": "要验证码、让你点链接",
+      "body": "验证码给出去，钱就回不来",
+      "voice": "第三步，凡是要验证码、要您点链接、要共享屏幕的，立刻挂断。验证码给出去，钱就回不来。",
+      "visual": {"source": "self_shot", "prompt": "手持手机接听陌生来电后挂断，手部特写，室内自然光", "path": null}
+    },
+    {
+      "id": "s5",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "拿不准就打 96110",
+      "body": "全国反诈专线，免费",
+      "voice": "拿不准的，打 96110，全国反诈专线，免费。也可以先问问家里的孩子，别自己一个人扛。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    }
+  ],
+  "tags": ["#反诈", "#快递", "#老年人"],
+  "created_at": "2026-12-15"
+}

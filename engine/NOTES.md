@@ -46,3 +46,6 @@ cd D:\deepseek_harness\muse-toutiao
 6. 竖版 `MarginV=190` 与"字幕安全区 300px"在双行字幕时天然冲突（双行块高约 145px）：字幕顶端会高出安全带约 40px，但不与卡片内容重叠（内容区底 1460，字幕顶 1578）。
 7. 标题按 `\n` 分段、其余自动折行；>3 行或正文超长会降字号，仍放不下才截断并打 WARN。
 8. 换 MUSE 生成的视频素材替换静帧推镜：把 `build_segment()` 里的 `-loop 1 -framerate 30 -i <card.png>` 换成 `-i <clip.mp4>`，并去掉 `zoompan` 滤镜（保留 `scale/crop` 到目标画幅即可），其余流水线不动。
+   **已完成**：新增 `resolve_clip()` + `build_segment_clip()`，读 `scene.visual.source/path`。
+   `self_shot` 声明了路径但文件不存在 → 硬失败；`muse_clip` 缺失 → 回退信息卡并告警；只写 source 不写 path → 回退并提示。
+   素材会等比放大后居中裁切到画幅，短于配音自动循环、长于配音自动裁切，原声丢弃。

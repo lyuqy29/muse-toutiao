@@ -726,6 +726,59 @@ def build_ass(cfg, d, cues, total):
 
 
 # ---------------------------------------------------------------- 视频 ------
+CLIP_SOURCES = {"self_shot", "muse_clip"}      # 这两种场景要接真实素材，不走信息卡
+
+
+def resolve_clip(scene, script_dir=None):
+    """按 visual 字段找素材文件。
+
+    返回 (路径或 None, source, 原始 path 字符串)。
+    · source 不是 clip 类型 → 全是 None
+    · 声明了路径但文件不存在 → 路径 None，raw 非空（调用方据此硬失败）
+    · 只写了 source 没写 path → raw 为空（调用方回退卡片并告警）
+    """
+    v = scene.get("visual") or {}
+    src = v.get("source")
+    if src not in CLIP_SOURCES:
+        return None, src, None
+    raw = v.get("path")
+    if not raw:
+        return None, src, None
+    p = Path(raw)
+    cands = [p] if p.is_absolute() else [_HERE.parent / p, Path.cwd() / p]
+    if script_dir:
+        cands.append(Path(script_dir) / p)
+    for c in cands:
+        if c.is_file():
+            return c, src, raw
+    return None, src, raw
+
+
+def build_segment_clip(clip, audio, dur, out_mp4, d, fade_out=None):
+    """真实素材 + 配音 → 单场景 mp4。
+
+    素材短于配音就循环，长于配音就裁掉；统一缩放到画幅（等比放大后居中裁切），
+    素材原声丢弃（口播由 TTS 提供）。
+    """
+    vf = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,"
+          "setsar=1,fps=%d" % (d["W"], d["H"], d["W"], d["H"], FPS))
+    if fade_out:
+        vf += ",fade=t=out:st=%.3f:d=%.3f" % (max(dur - fade_out, 0.1), fade_out)
+    vf += ",format=yuv420p"
+    run([FF, "-y", "-hide_banner", "-loglevel", "error",
+         "-stream_loop", "-1", "-i", str(clip),
+         "-i", audio,
+         "-filter_complex", "[0:v]%s[v];[1:a]apad[a]" % vf,
+         "-map", "[v]", "-map", "[a]",
+         "-t", "%.3f" % dur,
+         "-c:v", "libx264", "-preset", "medium", "-crf", str(CRF),
+         "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", AUDIO_BITRATE, "-ar", ABR, "-ac", 2,
+         "-movflags", "+faststart",
+         out_mp4], "编码素材片段 %s" % Path(out_mp4).name)
+    return out_mp4
+
+
 def build_segment(card_png, audio, dur, out_mp4, d, fade_out=None):
     """静帧 + 中心推镜 1.00→1.05 + 音频补静音 → 单场景 mp4。"""
     frames = max(2, int(round(dur * FPS)))
@@ -947,13 +1000,40 @@ def compose(args):
     end_png = draw_end_card(cfg, d, work / "card_end.png")
     log("信息卡 %d 张 + 片尾卡" % total)
 
+    # 2.5) 素材解析：哪些场景接真实片段（self_shot / muse_clip）
+    script_dir = Path(args.script).resolve().parent
+    n_card = n_clip = 0
+    for p in plan:
+        clip, src, raw = resolve_clip(p["scene"], script_dir)
+        if clip:
+            p["clip"] = clip
+            n_clip += 1
+            log("素材 %-6s %-9s → %s" % (p["scene"]["id"], src, clip.name))
+        elif raw:
+            raise ComposeError(
+                "场景 %s 声明了素材但文件不存在：%s\n"
+                "  相对路径按 项目根目录 / 当前目录 / 分镜所在目录 依次查找。"
+                % (p["scene"]["id"], raw))
+        elif src in CLIP_SOURCES:
+            n_card += 1
+            log("素材 %-6s %-9s → 未提供文件，回退信息卡（拍好后填 visual.path 即可）"
+                % (p["scene"]["id"], src), "WARN")
+        else:
+            n_card += 1
+    if n_clip:
+        log("素材构成：真实片段 %d 段 / 信息卡 %d 张" % (n_clip, n_card))
+
     # 3) 场景片段
     parts = []
     for p in plan:
         seg = work / ("seg_%s.mp4" % p["scene"]["id"])
-        build_segment(p["card"], p["audio"], p["dur"], seg, d)
+        if p.get("clip"):
+            build_segment_clip(p["clip"], p["audio"], p["dur"], seg, d)
+        else:
+            build_segment(p["card"], p["audio"], p["dur"], seg, d)
         parts.append(seg)
-        log("片段 %s %.2fs / %d 帧" % (seg.name, p["dur"], int(round(p["dur"] * FPS))))
+        log("片段 %s %.2fs / %d 帧%s" % (seg.name, p["dur"], int(round(p["dur"] * FPS)),
+                                       "（素材）" if p.get("clip") else ""))
 
     end_wav = work / "end.wav"
     if not end_wav.exists():
