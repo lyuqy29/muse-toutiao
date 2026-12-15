@@ -56,6 +56,8 @@ ZOOM_MAX = 1.05               # 推镜终点
 CRF = 23
 AUDIO_BITRATE = "192k"
 ABR = 48000
+# 目标响度：TTS 原样输出约 -28dB，手机外放偏小；短视频常见目标 -14~-16 LUFS
+AUDIO_TARGET_LUFS = float(os.environ.get("COMPOSE_LUFS", -16))
 # libass 把 style 的 Fontsize 当成 pt 渲染（实测 82 ≈ 62px，比例恒为 0.75，
 # 与画布尺寸/PlayRes 无关）。要让屏幕上得到 N px，赋值需 N*4/3。
 # 但这个 0.75 是**本机 ffmpeg/libass 构建**的实测值，换平台可能不同（macOS 的
@@ -286,8 +288,12 @@ def wrap(dr, text, f, maxw):
     return lines
 
 
-def fit_text(dr, text, start, minimum, maxw, maxlines, bold=False):
-    """从 start 往下试字号，直到行数 <= maxlines。"""
+def fit_text(dr, text, start, minimum, maxw, maxlines, bold=False, strict=True):
+    """从 start 往下试字号，直到行数 <= maxlines。
+
+    strict=True 时，字号降到 minimum 仍放不下就抛错——**不允许静默截断**。
+    截断的成片会出现"话说一半"，从日志里看不出来，只有观众能看到。
+    """
     size = int(start)
     while size > minimum:
         f = font(size, bold)
@@ -296,7 +302,13 @@ def fit_text(dr, text, start, minimum, maxw, maxlines, bold=False):
             return f, lines, size
         size -= 4
     f = font(minimum, bold)
-    return f, wrap(dr, text, f, maxw)[:maxlines], minimum
+    full = wrap(dr, text, f, maxw)
+    if strict and len(full) > maxlines:
+        raise ComposeError(
+            "文本溢出：字号降到 %d 仍需 %d 行，上限 %d 行\n"
+            "  内容：%s%s"
+            % (minimum, len(full), maxlines, text[:36], "…" if len(text) > 36 else ""))
+    return f, full[:maxlines], minimum
 
 
 def rebalance(dr, lines, f, maxw):
@@ -810,13 +822,20 @@ def concat(parts, out_mp4, work):
 
 
 def burn(base, ass_name, out_mp4, work):
-    """在 work 目录里跑，避免 Windows 盘符把 ass= 滤镜路径搞坏。"""
+    """在 work 目录里跑，避免 Windows 盘符把 ass= 滤镜路径搞坏。
+
+    这里同时做响度归一化：TTS 原样输出只有 -28dB 左右，老年受众手机外放听不清。
+    目标 -16 LUFS（可用 COMPOSE_LUFS 覆盖）。
+    """
+    af = "loudnorm=I=%.1f:TP=-1.5:LRA=11" % AUDIO_TARGET_LUFS
     run([FF, "-y", "-hide_banner", "-loglevel", "error", "-i", Path(base).name,
          "-vf", "ass=%s" % ass_name,
+         "-af", af,
          "-c:v", "libx264", "-preset", "medium", "-crf", str(CRF),
-         "-pix_fmt", "yuv420p", "-c:a", "copy",
+         "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", AUDIO_BITRATE, "-ar", ABR, "-ac", 2,
          "-movflags", "+faststart", str(Path(out_mp4).resolve())],
-        "烧录字幕", cwd=work)
+        "烧录字幕 + 响度归一化", cwd=work)
 
 
 def grab(mp4, t, out_jpg):
@@ -827,6 +846,16 @@ def grab(mp4, t, out_jpg):
 
 
 # ---------------------------------------------------------------- 校验 ------
+def measure_lufs(mp4) -> float | None:
+    """用 ebur128 量整体响度（LUFS）。没有 ffprobe 也能做。"""
+    p = subprocess.run([FF, "-hide_banner", "-nostats", "-i", str(mp4),
+                        "-af", "ebur128=framelog=quiet", "-f", "null", os.devnull],
+                       capture_output=True)
+    txt = (p.stdout or b"").decode("utf-8", "replace") + (p.stderr or b"").decode("utf-8", "replace")
+    m = re.findall(r"I:\s*(-?\d+(?:\.\d+)?)\s*LUFS", txt)
+    return float(m[-1]) if m else None
+
+
 def verify(mp4, d, dur_expect, cues, cfg):
     """验收：分辨率/帧率/时长/音轨 + 抽帧量化检查（无 ffprobe、无视觉）。"""
     import numpy as np
@@ -844,9 +873,18 @@ def verify(mp4, d, dur_expect, cues, cfg):
     chk("resolution", v.get("width") == d["W"] and v.get("height") == d["H"],
         "%sx%s (期望 %dx%d)" % (v.get("width"), v.get("height"), d["W"], d["H"]))
     chk("fps", abs((v.get("fps") or 0) - FPS) < 0.05, "%.3f" % (v.get("fps") or 0))
-    chk("duration", 25 <= p["duration"] <= 60,
-        "%.2fs (期望 %.2fs, 25~60s)" % (p["duration"], dur_expect))
+    # 时长区间随画幅走：竖版小视频 25~90s；横版分成轨要求 ≥60s（中视频门槛）
+    portrait = d["H"] > d["W"]
+    lo, hi = (25, 90) if portrait else (60, 300)
+    chk("duration", lo <= p["duration"] <= hi,
+        "%.2fs (期望 %.2fs, %d~%ds)" % (p["duration"], dur_expect, lo, hi))
     chk("audio 流", p["audio"] is not None, "%s" % ((p["audio"] or {}).get("codec")))
+
+    # --- 响度：TTS 原样输出偏小，老年受众听不清 ---
+    lufs = measure_lufs(mp4)
+    chk("响度", lufs is not None and abs(lufs - AUDIO_TARGET_LUFS) <= 3.0,
+        "%s LUFS (目标 %.0f ±3)" % ("%.1f" % lufs if lufs is not None else "测不到",
+                                   AUDIO_TARGET_LUFS))
 
     # --- 抽帧量化：字幕带、标题区、边缘裁切 ---
     work = Path(mp4).parent / "_verify"

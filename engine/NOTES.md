@@ -36,8 +36,16 @@ cd D:\deepseek_harness\muse-toutiao
 字幕：按词级时间戳切句，单屏 ≤2 行、每行 ≤15 汉字（契约上限 18），标点从原文还原（edge-tts 的 WordBoundary 不含标点）。
 版式：内容块（kicker+标题+短线+正文）在画面 12%~76% 区间垂直居中，底部 300px（横版 160px）留字幕安全区，背景竖向微渐变 + ±3 灰阶噪点。
 
-## 已知限制
+## 已修（2026-12-15）
 
+- **响度归一化**：`burn()` 阶段加 `loudnorm=I=-16:TP=-1.5:LRA=11`（可用 `COMPOSE_LUFS` 覆盖）。
+  实测 TTS 原样输出 mean −27.5dB / −5.2dB peak → 归一化后 mean −21.4dB / −1.5dB peak / **整体 −16.8 LUFS**。
+  `--verify` 新增响度检查（目标 ±3 LUFS）。
+- **静默截断**：`fit_text(strict=True)` 在字号降到下限仍放不下时抛 `ComposeError`，
+  不再偷偷 `[:maxlines]` 切掉。实测 80 字正文原本丢 20 字，现在直接报错。
+- **时长校验随画幅**：竖版 25~90s、横版 60~300s（原来写死 25~60，横版分成轨必挂）。
+
+## 已知限制
 1. 本机**没有 ffprobe**（imageio-ffmpeg 只带 ffmpeg），`probe()` 用 `ffmpeg -i` 的 stderr 解析时长/流信息，等价但非 ffprobe。
 2. `python` 是 Store 假别名，必须按上面的解释器路径运行；脚本内已把 `D:\deepseek_harness\.pylibs` 加进 `sys.path` 取 edge_tts。
 3. edge-tts 是联网服务，实测偶发 `NoAudioReceived`（同样参数时好时坏），已做 5 次退避重试 + `<work>/<id>/tts/*.mp3` 缓存。

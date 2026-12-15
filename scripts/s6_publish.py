@@ -196,6 +196,16 @@ def main() -> int:
     ap.add_argument("--mark", default=None,
                     help="登记某平台已发布：toutiao|xigua|douyin（会触发冲突复查）")
     ap.add_argument("--force", action="store_true", help="无视重复发布检测（慎用）")
+    ap.add_argument("--first", dest="declared_first", action="store_true", default=None,
+                    help="登记时注明：勾了首发")
+    ap.add_argument("--no-first", dest="declared_first", action="store_false",
+                    help="登记时注明：没勾首发")
+    ap.add_argument("--original", dest="declared_original", action="store_true", default=None,
+                    help="登记时注明：勾了原创")
+    ap.add_argument("--no-original", dest="declared_original", action="store_false",
+                    help="登记时注明：没勾原创")
+    ap.add_argument("--at", default=None,
+                    help="登记时指定真实发布时间 'YYYY-MM-DD HH:MM:SS'（72h 独家按它算）")
     args = ap.parse_args()
 
     script = read_json(Path(args.script) if args.script else DATA / "script.json")
@@ -211,12 +221,20 @@ def main() -> int:
     # 登记模式：只更新台账，顺便复查冲突
     if args.mark:
         ch = args.mark
-        record_distribution(script["id"], ch, declared_first=False,
-                            declared_original=script.get("track") == "landscape")
+        p = policy.plan(script)
+        # 没显式指定就按策略默认值记（竖版：勾首发、不勾原创；横版：反之）
+        first = p["declare_first"] if args.declared_first is None else args.declared_first
+        original = p["declare_original"] if args.declared_original is None else args.declared_original
+        # 重复登记时保留首次发布时间（72h 独家要从真正的发布时刻算），除非显式 --at
+        existing = {d["channel"]: d for d in distributions_of(script["id"])}
+        stamp = args.at or existing.get(ch, {}).get("published_at") or now()
+        record_distribution(script["id"], ch, published_at=stamp,
+                            declared_first=first, declared_original=original)
         dists = distributions_of(script["id"])
         problems = policy.check(script, dists)
-        log.info("已登记：%s @ %s（累计 %d 个平台）", script["id"],
-                 policy.CHANNEL_NAMES.get(ch, ch), len(dists))
+        log.info("已登记：%s @ %s（累计 %d 个平台）｜首发=%s 原创=%s",
+                 script["id"], policy.CHANNEL_NAMES.get(ch, ch), len(dists),
+                 "勾" if first else "未勾", "勾" if original else "未勾")
         if problems:
             for x in problems:
                 log.error("冲突：%s", x)
