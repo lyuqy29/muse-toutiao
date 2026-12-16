@@ -1106,6 +1106,16 @@ def compose(args):
     size_mb = out.stat().st_size / 1048576
     log("成片 %s  %.2f MB  %.2fs" % (out, size_mb, total_dur))
 
+    # 6.5) 归档：out/archive/<job_id>.mp4
+    # 下游（发布包）按 archive 取片，避免"重建旧包时抓到最新那条视频"的错配。
+    try:
+        arch = out.parent / "archive"
+        arch.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(out, arch / ("%s.mp4" % cfg["id"]))
+        log("归档 out/archive/%s.mp4" % cfg["id"])
+    except Exception as e:                      # 归档失败不该阻塞出片
+        log("归档失败（不影响成片）：%s" % e, "WARN")
+
     # 7) 封面 / 关键帧
     if args.cover:
         grab(out, min(plan[0]["dur"] * 0.35, 6.0), Path(args.cover).resolve())

@@ -1,0 +1,68 @@
+{
+  "id": "20261216_fangshuai",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "家里这四样，最容易让老人摔跤",
+  "hook": "老人最怕摔一跤，可家里这四样东西，天天在给您下绊子。",
+  "opinion": "摔跤不是运气差，是家里那几处一直没收拾",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "老人最怕摔\n可家里这四样在坑您",
+      "body": "不是腿脚不行，是环境没弄对",
+      "voice": "老人最怕摔一跤。可家里这四样东西，天天在给您下绊子。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "卷边的地毯、门槛",
+      "body": "翘起来的角，最容易绊脚",
+      "voice": "第一样，卷边翘角的地毯。边一卷起来，脚尖一勾就倒。门口那道门槛，贴一条防滑胶。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "卫生间没有扶手",
+      "body": "一根扶手几十块，值得装",
+      "voice": "第二样，卫生间没有扶手。地一滑，手上没东西抓。一根扶手几十块，装在马桶边最管事。",
+      "visual": {"source": "self_shot", "prompt": "卫生间墙面扶手特写，瓷砖背景，自然光", "path": null}
+    },
+    {
+      "id": "s4",
+      "kind": "point",
+      "kicker": "03",
+      "title": "夜里起夜没灯",
+      "body": "床边装个感应小夜灯",
+      "voice": "第三样，夜里起夜没灯。黑着摸过去，眼睛还没适应。床边贴一个感应小夜灯，脚一落地就亮。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s5",
+      "kind": "point",
+      "kicker": "04",
+      "title": "过道堆的纸箱、拖地的电线",
+      "body": "越熟悉的地方越容易绊",
+      "voice": "第四样，过道堆的纸箱、拖在地上的电线。越走熟的地方，越容易绊。电线收进线槽，箱子挪走。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s6",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "这个周末抽半小时",
+      "body": "转给爸妈，回去帮着收一遍",
+      "voice": "这个周末，抽半小时收拾一遍。把这条转给爸妈，回去帮着看一眼，比买什么补品都值。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    }
+  ],
+  "tags": ["#防跌倒", "#老年生活", "#居家安全"],
+  "created_at": "2026-12-16"
+}

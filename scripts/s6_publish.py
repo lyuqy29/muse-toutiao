@@ -141,26 +141,64 @@ def render_checklist(script: dict, p: dict, channel: str) -> str:
 
 
 def video_for(script: dict) -> tuple[Path, Path]:
-    """按轨道取成片与封面：竖版 out/final.mp4，横版 out/final_landscape.mp4。"""
+    """按轨道取成片。
+
+    优先用归档 `out/archive/<job_id>.mp4`——那是这条片子渲染时的副本，
+    不会被下一次渲染覆盖。没有归档时退回 out/final.mp4 并告警（它可能是别的内容）。
+    """
+    archived = OUT / "archive" / f"{script['id']}.mp4"
+    if archived.exists():
+        return archived, Path("")
     if script.get("track") == "landscape":
         v = OUT / "final_landscape.mp4"
-        c = OUT / "cover_landscape.jpg"
         if v.exists():
-            return v, c
-    return OUT / "final.mp4", OUT / "cover.jpg"
+            return v, Path("")
+    v = OUT / "final.mp4"
+    log.warning("没有归档 out/archive/%s.mp4，回退用 %s（请确认它就是这条片子）",
+                script["id"], v.name)
+    return v, Path("")
+
+
+def make_cover(video: Path, dst: Path, at: float = 1.0) -> Path:
+    """从本条成片抽一帧做封面。
+
+    大坑：以前直接复制 out/cover.jpg，那是上一轮渲染留下的共享文件——
+    结果三个不同的包拿到了同一张封面。封面必须和成片同源。
+    """
+    import uuid
+
+    from PIL import Image, ImageStat
+
+    tmpdir = OUT / ".cover_tmp"
+    tmpdir.mkdir(parents=True, exist_ok=True)
+    for t in (at, at + 0.6, at + 1.2, 0.4):
+        tmp = tmpdir / ("%s.jpg" % uuid.uuid4().hex[:8])
+        r = subprocess.run([ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error",
+                            "-ss", "%.2f" % t, "-i", str(video), "-frames:v", "1",
+                            "-update", "1", "-q:v", "3", str(tmp)],
+                           capture_output=True)
+        if r.returncode == 0 and tmp.exists():
+            mean = ImageStat.Stat(Image.open(tmp).convert("L")).mean[0]
+            if mean > 18:                      # 太暗（淡入/过渡帧）就换个时间点
+                shutil.copy2(tmp, dst)
+                tmp.unlink(missing_ok=True)
+                log.info("封面：取自 %.1fs（亮度 %.0f）", t, mean)
+                return dst
+            tmp.unlink(missing_ok=True)
+    log.warning("封面：抽帧失败，沿用旧文件（如果有）")
+    return dst
 
 
 def build(script: dict) -> Path:
     p = policy.plan(script)
-    video, cover = video_for(script)
+    video, _cover = video_for(script)
     if not video.exists():
         raise FileNotFoundError(f"缺少成片 {video}，先跑 engine/compose.py")
 
     dst = PKG / f"{script['account']}_{script['id']}"
     dst.mkdir(parents=True, exist_ok=True)
     shutil.copy2(video, dst / "final.mp4")
-    if cover.exists():
-        shutil.copy2(cover, dst / "cover.jpg")
+    make_cover(video, dst / "cover.jpg")          # 从本条成片抽，不复用共享文件
     (dst / "title.txt").write_text(script["title"], encoding="utf-8")
     (dst / "desc.txt").write_text(
         (script.get("hook") or "") + "\n\n" + (script.get("opinion") or "") + "\n\n内容由 AI 辅助生成。",

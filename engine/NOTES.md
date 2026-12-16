@@ -45,6 +45,16 @@ cd D:\deepseek_harness\muse-toutiao
   不再偷偷 `[:maxlines]` 切掉。实测 80 字正文原本丢 20 字，现在直接报错。
 - **时长校验随画幅**：竖版 25~90s、横版 60~300s（原来写死 25~60，横版分成轨必挂）。
 
+## 已修（2026-12-16）
+
+- **封面错配**（严重，静默）：`s6_publish` 以前无条件复制共享的 `out/cover.jpg`，
+  于是"烧炭取暖""防跌倒"两个包拿到了快递那条的封面。现在 `make_cover()` 从**本条成片**
+  抽 1.0s 帧（太暗自动换 1.6/2.2/0.4s），并校验亮度 >18。实测 5 个包封面指纹互不相同。
+- **成片错配**：`s6_publish` 以前取全局 `out/final.mp4`，重建旧包会抓到最新那条视频。
+  现在 compose 渲染完自动归档到 `out/archive/<job_id>.mp4`，发布包优先用归档。
+- **工作区临时目录**：`make_cover` 原来用 `tempfile.mkdtemp()`（系统 temp 在受限环境不可写），
+  已改为 `out/.cover_tmp/`。
+
 ## 已知限制
 1. 本机**没有 ffprobe**（imageio-ffmpeg 只带 ffmpeg），`probe()` 用 `ffmpeg -i` 的 stderr 解析时长/流信息，等价但非 ffprobe。
 2. `python` 是 Store 假别名，必须按上面的解释器路径运行；脚本内已把 `D:\deepseek_harness\.pylibs` 加进 `sys.path` 取 edge_tts。

@@ -1,0 +1,59 @@
+{
+  "id": "20261215_yangqi",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "屋里烧炭取暖，窗户一定要留条缝",
+  "hook": "冬天关着窗烧炭取暖，最怕的就是这一件事。",
+  "opinion": "省钱可以，别省那一条缝",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "冬天关窗烧炭\n最怕这一件事",
+      "body": "一年到头，这时候最容易出事",
+      "voice": "冬天关着窗户烧炭取暖，最怕的就是这一件事。一年到头，这个时候最容易出事。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "炭盆、燃气热水器",
+      "body": "都别放在关严的屋里",
+      "voice": "第一件，炭盆、还有燃气热水器，都别放在关得严严的屋里。门窗关死，一晚上就够呛。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "头晕、恶心、犯困",
+      "body": "别当感冒，先开窗到外面",
+      "voice": "第二件，屋里人要是头晕、恶心、一个劲儿犯困，别当成感冒。先把门窗打开，人挪到外头去。",
+      "visual": {"source": "self_shot", "prompt": "手动推开窗户，室内自然光，手部与窗框特写", "path": null}
+    },
+    {
+      "id": "s4",
+      "kind": "point",
+      "kicker": "03",
+      "title": "几十块装个报警器",
+      "body": "响了就开窗，别嫌吵",
+      "voice": "第三件，几十块钱装一个一氧化碳报警器，屋里一超标它就叫。听见叫，先开窗，别嫌它吵。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s5",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "转给还在烧炭的老人",
+      "body": "一条提醒，可能救一条命",
+      "voice": "把这条转给还在烧炭取暖的老人。窗户留一条缝，比什么都强。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    }
+  ],
+  "tags": ["#安全", "#冬天", "#老年人"],
+  "created_at": "2026-12-15"
+}
