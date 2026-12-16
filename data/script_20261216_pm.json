@@ -1,0 +1,59 @@
+{
+  "id": "20261216_jiaren",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "电话里喊你爷爷的，可能不是孙子",
+  "hook": "电话里喊您爷爷、声音还挺像，先别急着答应。",
+  "opinion": "真出了事，家里人不会拦着你去核实",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "电话里喊您爷爷\n声音还挺像",
+      "body": "先别急着答应，更别急着转钱",
+      "voice": "电话里喊您爷爷，声音还挺像，先别急着答应，更别急着转钱。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "声音像，不代表是本人",
+      "body": "现在有技术能模仿声音",
+      "voice": "第一句，声音像不代表就是本人。现在有技术能把声音学得很像，听一两句分辨不出来。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "开口就要钱、还不让说",
+      "body": "喊您别告诉家里人，这是套路",
+      "voice": "第二句，它一开口就要钱，还让您别告诉家里其他人，说怕丢人。越是这样，越是有问题。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s4",
+      "kind": "point",
+      "kicker": "03",
+      "title": "挂掉，用存的号码打回去",
+      "body": "别用对方给的号码",
+      "voice": "第三句，先把电话挂掉。用您通讯录里存的号码打回去核实，千万别拨它给您的新号码。",
+      "visual": {"source": "self_shot", "prompt": "手持手机挂断通话并按通讯录拨号，手部特写，室内自然光", "path": null}
+    },
+    {
+      "id": "s5",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "转给家里的老人",
+      "body": "先挂电话，再打回去问一句",
+      "voice": "把这条转给家里的老人。记住一句就够：先挂电话，再打回去问一句。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    }
+  ],
+  "tags": ["#反诈", "#冒充亲友", "#老年人"],
+  "created_at": "2026-12-16"
+}
