@@ -113,6 +113,17 @@ cd D:\deepseek_harness\muse-toutiao
 & $py scripts\s6_publish.py --mark toutiao
 ```
 
+**登记哪一条？** 按优先级自动判断，并打印结果：
+
+1. `--script data\script_xxx.json` —— 明确指定
+2. `--id 20261220_chengche` —— 按 job_id
+3. 都不给 → **取 `out/archive/` 里最新渲染的那条**
+
+交互式终端会让你按 `y` 确认；脚本或非交互环境必须加 `--yes`。
+
+> 旧版本的坑：`--mark` 曾默认读 `data/script.json`，而那只有 `run_pipeline` 会写。
+> 直接用 `compose.py` 渲染它不更新，于是会静默登记到几天前的旧片（实测把 12/20 记成了 12/15）。
+
 登记后同一 job 再出包会被拦（防重发）：
 
 ```
