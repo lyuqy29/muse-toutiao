@@ -1,0 +1,68 @@
+{
+  "id": "20261218_shengcai",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "剩菜直接塞冰箱？这两步别省",
+  "hook": "一大盘剩菜，连盘子直接塞进冰箱？这两步别省。",
+  "opinion": "剩菜不怕留，怕的是随手一放、第二天随便一热",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "剩菜连盘子\n直接塞冰箱？",
+      "body": "这两步别省，省了白留",
+      "voice": "一大盘剩菜，连盘子直接塞进冰箱？这两步别省，省了也是白留。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "两小时内进冰箱",
+      "body": "别在桌上放一晚上",
+      "voice": "第一，菜凉到不烫手就装起来，两小时之内放进冰箱。在桌上放一晚上，第二天就别吃了。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "分小份、盖严实",
+      "body": "大盘子凉得慢，中间容易坏",
+      "voice": "第二，分成小份装，盖上盖子或者保鲜膜。一大盘直接放，中间凉得慢，最容易坏。",
+      "visual": {"source": "self_shot", "prompt": "把剩菜分装进保鲜盒并盖上盖子，手部与冰箱内景特写，自然光", "path": null}
+    },
+    {
+      "id": "s4",
+      "kind": "point",
+      "kicker": "03",
+      "title": "第二天吃，必须热透",
+      "body": "汤要滚开，别只热表面",
+      "voice": "第三，第二天吃必须热透，汤要滚开。只把表面热热，里头还是凉的，等于没热。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s5",
+      "kind": "point",
+      "kicker": "04",
+      "title": "这几样不建议留",
+      "body": "凉拌菜、海鲜、反复热的汤",
+      "voice": "第四，这几样不建议留：凉拌菜、海鲜、还有反复热过好几回的汤。省这一口，不值当。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s6",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "转给家里做饭的人",
+      "body": "少留一次，少折腾一回",
+      "voice": "把这条转给家里做饭的人。少留一次，就少折腾一回。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    }
+  ],
+  "tags": ["#生活窍门", "#剩菜", "#老年人"],
+  "created_at": "2026-12-18"
+}

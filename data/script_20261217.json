@@ -1,0 +1,68 @@
+{
+  "id": "20261217_ranqi",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "闻到燃气味，第一件事不是开灯",
+  "hook": "一进厨房闻到燃气味，第一件事千万别开灯。",
+  "opinion": "出事的多半不是漏气，是漏气之后那一手电灯开关",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "闻到燃气味\n第一件事别开灯",
+      "body": "一按开关，火星就够点着",
+      "voice": "一进厨房闻到燃气味，第一件事千万别开灯。一按开关，那点火星就够点着。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "灯、油烟机、打火机",
+      "body": "任何带电的东西都别动",
+      "voice": "第一，灯、油烟机、打火机，任何带电的东西都别动。摸黑站着都比开灯强。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "先关阀门，再开窗",
+      "body": "关的是灶前那个小阀门",
+      "voice": "第二，先把灶前那个小阀门关掉，再去开窗通风。顺序反了，气还在往屋里跑。",
+      "visual": {"source": "self_shot", "prompt": "手动关闭燃气灶前阀门并推开窗户，手部与阀门特写，室内自然光", "path": null}
+    },
+    {
+      "id": "s4",
+      "kind": "point",
+      "kicker": "03",
+      "title": "别在屋里打电话",
+      "body": "到楼道或楼下再打",
+      "voice": "第三，别站在屋里打电话。走出门，到楼道里、楼下再打给燃气公司或者家人。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s5",
+      "kind": "point",
+      "kicker": "04",
+      "title": "橡胶软管两年一换",
+      "body": "老化开裂最容易被忽略",
+      "voice": "第四，灶下面那根橡胶管，用久了会老化开裂，两年左右就该换。换成金属的，更省心。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s6",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "转给家里做饭的人",
+      "body": "这几句话，值得提前说一遍",
+      "voice": "把这条转给家里天天做饭的人。这几句话，值得提前说一遍。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    }
+  ],
+  "tags": ["#燃气安全", "#居家安全", "#老年人"],
+  "created_at": "2026-12-17"
+}

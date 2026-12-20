@@ -1,0 +1,68 @@
+{
+  "id": "20261219_dian",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "电热毯开一整夜，最怕这两件事",
+  "hook": "天冷了电热毯开着睡，最怕的就是这两件事。",
+  "opinion": "电热毯出事，多半不是质量问题，是折叠和超期",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "电热毯开一整夜\n最怕这两件事",
+      "body": "不是质量问题，是用法问题",
+      "voice": "天冷了电热毯开着睡，最怕的就是这两件事。多半不是质量问题，是用法问题。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "别开一整夜",
+      "body": "睡前预热，上床就关",
+      "voice": "第一，别开一整夜。睡前提前开上，被窝热了就关掉，或者定个时。开一夜，压在里面最容易出事。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "不能折叠、不能压重物",
+      "body": "折过的地方最容易断",
+      "voice": "第二，电热毯不能折着收、也不能压重物。折过的那道印子，里头的线最容易断，一断就打火。",
+      "visual": {"source": "self_shot", "prompt": "平铺在床上的电热毯与电源开关特写，手部整理毯面，自然光", "path": null}
+    },
+    {
+      "id": "s4",
+      "kind": "point",
+      "kicker": "03",
+      "title": "超过六年就该换",
+      "body": "线路老化，肉眼看不出来",
+      "voice": "第三，用超过六年的，该换了。线路老化从外头看不出来，摸着不热、忽冷忽热，就是信号。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s5",
+      "kind": "point",
+      "kicker": "04",
+      "title": "插排别插满",
+      "body": "取暖器别和别的电器共用一个",
+      "voice": "第四，插排别插满。取暖器功率大，别和电饭锅、热水壶挤在一个插排上，容易烧。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s6",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "转给家里的老人",
+      "body": "这两条，今晚就能改",
+      "voice": "把这条转给家里的老人。这两条，今晚就能改。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    }
+  ],
+  "tags": ["#用电安全", "#冬天", "#老年人"],
+  "created_at": "2026-12-19"
+}

@@ -230,6 +230,36 @@ def build(script: dict) -> Path:
     return dst
 
 
+def resolve_mark_target(args):
+    """登记时到底记哪一条？
+
+    优先级：--script > --id > 最新渲染的归档。
+    以前默认读 data/script.json，那是 run_pipeline 才会写的文件；
+    直接调 compose 渲染时它不会更新，于是 --mark 会静默登记到几天前的旧片上。
+    """
+    if args.script:
+        p = Path(args.script)
+        return read_json(p), f"--script {p.name}"
+
+    if args.id:
+        for p in sorted(DATA.glob("script*.json")):
+            d = read_json(p)
+            if d and d.get("id") == args.id:
+                return d, f"--id 命中 {p.name}"
+        return {"id": args.id, "track": "vertical", "title": "（台账直登，无对应分镜）"}, "--id"
+
+    arch = sorted((OUT / "archive").glob("*.mp4"), key=lambda x: x.stat().st_mtime)
+    if not arch:
+        return None, ""
+    jid = arch[-1].stem
+    for p in sorted(DATA.glob("script*.json")):
+        d = read_json(p)
+        if d and d.get("id") == jid:
+            return d, f"最新渲染 {arch[-1].name} → {p.name}"
+    return {"id": jid, "track": "vertical", "title": "（未找到对应分镜）"}, \
+        f"最新渲染 {arch[-1].name}"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--script", default=None, help="分镜 JSON（默认 data/script.json）")
@@ -247,9 +277,27 @@ def main() -> int:
                     help="登记时注明：没勾原创")
     ap.add_argument("--at", default=None,
                     help="登记时指定真实发布时间 'YYYY-MM-DD HH:MM:SS'（72h 独家按它算）")
+    ap.add_argument("--id", default=None, help="按 job_id 登记（--mark 时用）")
+    ap.add_argument("--yes", action="store_true", help="跳过登记确认（非交互环境必加）")
     args = ap.parse_args()
 
-    script = read_json(Path(args.script) if args.script else DATA / "script.json")
+    script = None
+    if args.mark:
+        script, source = resolve_mark_target(args)
+        if script is None:
+            log.error("要登记哪一条？自动识别失败。请加 --script <分镜> 或 --id <job_id>")
+            return 2
+        log.info("登记对象：%s《%s》　来源：%s",
+                 script["id"], script.get("title", ""), source)
+        if not args.yes and sys.stdin.isatty():
+            if input("确认这条已经发布到头条？输入 y 继续 > ").strip().lower() != "y":
+                log.info("已取消，未写入台账")
+                return 1
+        elif not args.yes:
+            log.warning("非交互环境且没加 --yes，跳过确认直接登记")
+
+    if script is None:
+        script = read_json(Path(args.script) if args.script else DATA / "script.json")
     if not script:
         log.error("没有 script.json，先跑 s2_rewrite.py")
         return 1
@@ -273,6 +321,9 @@ def main() -> int:
                             declared_first=first, declared_original=original)
         dists = distributions_of(script["id"])
         problems = policy.check(script, dists)
+        if existing.get(ch):
+            log.warning("这条 %s 之前已登记过，本次只更新声明字段（发布时间保留 %s）",
+                        script["id"], stamp)
         log.info("已登记：%s @ %s（累计 %d 个平台）｜首发=%s 原创=%s",
                  script["id"], policy.CHANNEL_NAMES.get(ch, ch), len(dists),
                  "勾" if first else "未勾", "勾" if original else "未勾")

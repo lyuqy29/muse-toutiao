@@ -1,0 +1,68 @@
+{
+  "id": "20261220_chengche",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "手机刷码坐公交，三步就够",
+  "hook": "还在兜里翻零钱坐公交？手机上刷一下就行。",
+  "opinion": "不是新东西学不会，是没人一步一步教过",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "坐公交还在翻零钱？\n手机刷一下就行",
+      "body": "三步，学会就不用带零钱了",
+      "voice": "还在兜里翻零钱坐公交？手机上刷一下就行。三步，学会以后就不用带零钱了。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "第一步",
+      "title": "打开微信或支付宝",
+      "body": "顶上搜索框打「乘车码」",
+      "voice": "第一步，打开微信或者支付宝，在最上面的搜索框里打三个字：乘车码。",
+      "visual": {"source": "self_shot", "prompt": "手指在手机屏幕上点击搜索框并输入文字，手部与屏幕特写，室内自然光", "path": null}
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "第二步",
+      "title": "选对城市，开通一次",
+      "body": "按提示授权，以后就不用再弄",
+      "voice": "第二步，按提示选您所在的城市，授权开通一次。开通只要一回，以后打开就能用。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s4",
+      "kind": "point",
+      "kicker": "第三步",
+      "title": "对准扫码口，听到嘀就过",
+      "body": "屏幕朝下，别贴太死",
+      "voice": "第三步，上车把码对着车上的扫码口，屏幕朝下，别贴太死。听到一声嘀，就过去了。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s5",
+      "kind": "point",
+      "kicker": "小提醒",
+      "title": "上车前先把码调出来",
+      "body": "站在门口现找，容易堵住后面的人",
+      "voice": "再提醒一句：上车前就先把码点出来。站在车门口现找，网络一慢，后头人都堵着。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s6",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "转给还在掏零钱的老人",
+      "body": "教会一个，省他十年零钱",
+      "voice": "把这条转给还在掏零钱的老人。教会一个，就省他十年的零钱。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    }
+  ],
+  "tags": ["#手机技巧", "#出行", "#老年人"],
+  "created_at": "2026-12-20"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "20261217_zijiu",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "钱转出去了，头半小时还能救",
+  "hook": "钱已经转出去了，先别慌，头半小时最关键。",
+  "opinion": "被骗不丢人，瞒着才最耽误事",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "钱转出去了\n先别慌",
+      "body": "头半小时，是最关键的半小时",
+      "voice": "钱已经转出去了，先别慌。头半小时，是最关键的半小时。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "马上打银行客服",
+      "body": "就说四个字：被骗转账",
+      "voice": "第一步，马上打银行卡背面的客服电话。就说四个字：被骗转账，申请止付。别在手机里慢慢点。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "记录一个都别删",
+      "body": "聊天、通话、转账截图、对方账号",
+      "voice": "第二步，所有记录一个都别删：聊天记录、通话记录、转账截图、对方账号。这些报警都要用。",
+      "visual": {"source": "self_shot", "prompt": "手持手机查看转账记录页面，手部特写，室内自然光", "path": null}
+    },
+    {
+      "id": "s4",
+      "kind": "point",
+      "kicker": "03",
+      "title": "赶紧报警，别怕丢人",
+      "body": "110 或 96110，越早越好",
+      "voice": "第三步，赶紧报警，打 110 或者 96110。越早立案，追回来的可能越大。别觉得丢人就不说。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s5",
+      "kind": "point",
+      "kicker": "04",
+      "title": "把转账设成延时到账",
+      "body": "2 小时或 24 小时，给自己留时间",
+      "voice": "第四步，以后把转账设成延时到账，两小时或者二十四小时。它不是万能的，但能给您留出反应时间。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s6",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "转给家里老人",
+      "body": "真遇上，别现翻手机找办法",
+      "voice": "把这条转给家里老人。真遇上那一天，别现翻手机找办法。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    }
+  ],
+  "tags": ["#反诈", "#转账", "#老年人"],
+  "created_at": "2026-12-17"
+}
