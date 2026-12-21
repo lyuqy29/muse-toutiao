@@ -1,0 +1,68 @@
+{
+  "id": "20261221_gongan",
+  "account": "金鱼粑粑的杂七杂八",
+  "track": "vertical",
+  "audience": "senior",
+  "title": "电话里说你涉嫌洗钱，先挂掉",
+  "hook": "电话里说您涉嫌洗钱，让您配合调查？先挂掉。",
+  "opinion": "真警察不怕你核实，骗子才怕你打第二个电话",
+  "ai_disclosure": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "kicker": "开场",
+      "title": "电话里说您涉嫌洗钱\n让您配合调查",
+      "body": "先挂掉，这不是警察",
+      "voice": "电话里说您涉嫌洗钱，让您配合调查？先挂掉。真警察不这么办案。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s2",
+      "kind": "point",
+      "kicker": "01",
+      "title": "真警察不会电话办案",
+      "body": "更不会让你把钱转走",
+      "voice": "第一，真警察不会在电话里办案，更不会让您把钱转到哪个账户去配合调查。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s3",
+      "kind": "point",
+      "kicker": "02",
+      "title": "“安全账户”这四个字",
+      "body": "一听就挂，压根没这个东西",
+      "voice": "第二，只要听到“安全账户”四个字，直接挂。压根没有这种账户，这四个字本身就是骗术。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s4",
+      "kind": "point",
+      "kicker": "03",
+      "title": "让你瞒着家里人",
+      "body": "怕的就是有人点醒你",
+      "voice": "第三，它一定会让您保密，别告诉老伴、别告诉孩子。为什么怕您说？怕的就是有人点醒您。",
+      "visual": {"source": "self_shot", "prompt": "老人拿着手机听电话，手部与手机特写，室内暖光", "path": null}
+    },
+    {
+      "id": "s5",
+      "kind": "point",
+      "kicker": "04",
+      "title": "挂掉，自己打 110",
+      "body": "或者直接去派出所当面问",
+      "voice": "第四，把电话挂掉，自己拨 110，或者直接去派出所当面问。别用对方给的号码。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    },
+    {
+      "id": "s6",
+      "kind": "cta",
+      "kicker": "结尾",
+      "title": "转给家里的老人",
+      "body": "真警察不怕你核实",
+      "voice": "把这条转给家里的老人。真警察不怕您核实，骗子才怕您打第二个电话。",
+      "visual": {"source": "card", "prompt": null, "path": null}
+    }
+  ],
+  "tags": ["#反诈", "#冒充公检法", "#老年人"],
+  "created_at": "2026-12-21"
+}

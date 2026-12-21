@@ -1054,8 +1054,9 @@ def compose(args):
                 % (p["scene"]["id"], raw))
         elif src in CLIP_SOURCES:
             n_card += 1
-            log("素材 %-6s %-9s → 未提供文件，回退信息卡（拍好后填 visual.path 即可）"
-                % (p["scene"]["id"], src), "WARN")
+            # D-001（2026-12-21）：暂不做实拍，self_shot/muse_clip 一律降级为信息卡，属正常状态
+            log("素材 %-6s %-9s → 信息卡（未提供素材，按纯卡片模式渲染）"
+                % (p["scene"]["id"], src), "INFO")
         else:
             n_card += 1
     if n_clip:
