@@ -162,16 +162,31 @@ def video_for(script: dict) -> tuple[Path, Path]:
     return v, Path("")
 
 
-def make_cover(video: Path, dst: Path, at: float = 1.0) -> Path:
-    """从本条成片抽一帧做封面。
+def make_cover(video: Path, dst: Path, at: float = 1.0, job_id: str | None = None) -> Path:
+    """确定封面。优先级：
 
-    大坑：以前直接复制 out/cover.jpg，那是上一轮渲染留下的共享文件——
-    结果三个不同的包拿到了同一张封面。封面必须和成片同源。
+    1) 归档旁的分镜卡封面 `out/archive/<id>.cover.jpg` —— 无字幕、无水印、2 倍下采样，最干净
+    2) 成片同目录的同名 `.cover.jpg`（compose 直接产出时）
+    3) 从成片抽帧兜底（老片子没有分镜卡封面时走这条）
+
+    历史坑：更早的版本直接复制共享的 out/cover.jpg，导致多个包共用一张封面。
     """
     import uuid
 
     from PIL import Image, ImageStat
 
+    # 1) / 2) 分镜卡封面
+    cands = []
+    if job_id:
+        cands.append(OUT / "archive" / f"{job_id}.cover.jpg")
+    cands.append(video.with_suffix(".cover.jpg"))
+    for c in cands:
+        if c.exists() and c.stat().st_size > 1024:
+            shutil.copy2(c, dst)
+            log.info("封面：分镜卡（无字幕）%s", c.name)
+            return dst
+
+    # 3) 抽帧兜底
     tmpdir = OUT / ".cover_tmp"
     tmpdir.mkdir(parents=True, exist_ok=True)
     for t in (at, at + 0.6, at + 1.2, 0.4):
@@ -185,7 +200,7 @@ def make_cover(video: Path, dst: Path, at: float = 1.0) -> Path:
             if mean > 18:                      # 太暗（淡入/过渡帧）就换个时间点
                 shutil.copy2(tmp, dst)
                 tmp.unlink(missing_ok=True)
-                log.info("封面：取自 %.1fs（亮度 %.0f）", t, mean)
+                log.info("封面：抽帧 %.1fs（亮度 %.0f，无分镜卡封面）", t, mean)
                 return dst
             tmp.unlink(missing_ok=True)
     log.warning("封面：抽帧失败，沿用旧文件（如果有）")
@@ -201,7 +216,7 @@ def build(script: dict) -> Path:
     dst = PKG / f"{script['account']}_{script['id']}"
     dst.mkdir(parents=True, exist_ok=True)
     shutil.copy2(video, dst / "final.mp4")
-    make_cover(video, dst / "cover.jpg")          # 从本条成片抽，不复用共享文件
+    make_cover(video, dst / "cover.jpg", job_id=script["id"])   # 分镜卡优先，抽帧兜底
     (dst / "title.txt").write_text(script["title"], encoding="utf-8")
     (dst / "desc.txt").write_text(
         (script.get("hook") or "") + "\n\n" + (script.get("opinion") or "") + "\n\n内容由 AI 辅助生成。",

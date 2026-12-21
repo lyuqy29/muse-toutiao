@@ -1038,6 +1038,17 @@ def compose(args):
     end_png = draw_end_card(cfg, d, work / "card_end.png")
     log("信息卡 %d 张 + 片尾卡" % total)
 
+    # 2.1) 封面：直接用首场景的分镜卡（比抽帧干净——没有字幕、没有 AI 标识、没有推镜裁切）
+    # 卡片是 2 倍超采样渲染的，下采样到目标尺寸比抽帧更锐。
+    cover_side = out.with_suffix(".cover.jpg")
+    try:
+        im = Image.open(plan[0]["card"]).convert("RGB")
+        im = im.resize((d["W"], d["H"]), Image.LANCZOS)
+        im.save(cover_side, quality=92, subsampling=0)
+        log("封面（分镜卡，无字幕）%s" % cover_side.name)
+    except Exception as e:                      # 封面失败不该阻塞出片
+        log("封面生成失败：%s" % e, "WARN")
+
     # 2.5) 素材解析：哪些场景接真实片段（self_shot / muse_clip）
     script_dir = Path(args.script).resolve().parent
     n_card = n_clip = 0
@@ -1113,6 +1124,8 @@ def compose(args):
         arch = out.parent / "archive"
         arch.mkdir(parents=True, exist_ok=True)
         shutil.copy2(out, arch / ("%s.mp4" % cfg["id"]))
+        if cover_side.exists():
+            shutil.copy2(cover_side, arch / ("%s.cover.jpg" % cfg["id"]))
         log("归档 out/archive/%s.mp4" % cfg["id"])
     except Exception as e:                      # 归档失败不该阻塞出片
         log("归档失败（不影响成片）：%s" % e, "WARN")

@@ -244,6 +244,7 @@ ERROR 重复发布会被判流量作弊。确要再发请加 --force，或换一
 | `--whoami` 说没 profile，但你确实扫码登了 | Chrome 96+ 把 Cookie 库搬到了 `Default\Network\Cookies` | 已修，两处都会查 |
 | `--whoami --deep` 解不出昵称 | Chrome 用 App-Bound Encryption 加密了 Cookie 值 | 正常，看浏览器右上角账号名 |
 | 封面是别的视频的图 | 旧版复制共享 `out/cover.jpg`（已修，2026-12-16） | 现在每个包从自己的成片抽帧；重跑 `s6_publish.py --script <脚本>` 即重建 |
+| 封面带字幕 | compose 会把字幕烧进成片，抽帧封面就带字（已修 2026-12-21） | 现在优先用**首场景分镜卡**（`out/archive/<id>.cover.jpg`），无字幕无 AI 标识 |
 | 重建旧包时混进了最新视频 | 旧版取全局 `out/final.mp4`（已修） | 现在优先用 `out/archive/<job_id>.mp4` |
 
 ---
